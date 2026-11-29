@@ -1,62 +1,144 @@
-# AgriPulse AI UI Skill
+# AgriPulse AI — Design & Implementation Skill
 
-Use this skill when designing, reviewing or implementing screens for the AgriPulse AI farmer-support product.
+> Use this playbook when creating, reviewing or implementing AgriPulse AI screens. The goal is a usable farmer-support product, not a collection of attractive mockups.
 
-## Goal
+## 01 · Product mindset
 
-Create a clear, trustworthy and usable interface for farmers. Prioritise task completion and understandable information over decorative complexity.
+AgriPulse should help a farmer move from **question → understandable information → confident next step**.
 
-## Before making changes
+A screen is successful when:
+- its main purpose is clear without reading a wall of text;
+- the information is specific to the user's crop, location or context when that context is available;
+- the next action is visible and works;
+- uncertainty, source and freshness are communicated honestly.
 
-1. Read the relevant files in `design-system/` and `guidelines/`.
-2. Open the [Figma prototype](https://www.figma.com/proto/fs78fm8kNAoyHuYmTJqiZM/AgriPulseAI-%E2%80%93-CA3-Interactive-Prototype?node-id=3-2&starting-point-node-id=3%3A2).
-3. Identify the exact screen, its entry point, its exit paths and the user task it supports.
-4. Check whether a shared component already exists.
-5. Confirm exact visual tokens from the editable Figma source before hard-coding them. If a value is unknown, mark it as unverified rather than inventing it.
+Never invent crop diagnoses, mandi prices, soil measurements, scheme eligibility, expert credentials or Figma specifications.
 
-## Product areas
+## 02 · Before touching a screen
 
-The prototype includes Home / Today's Pulse, Crop Care, Mandi & Market, Local Experts, Soil Health, Ask AgriPulse AI, Government Schemes and farmer profile flows.
+- [ ] Read the relevant [component guidance](design-system/components.md).
+- [ ] Read the applicable [responsive](guidelines/responsive-design.md), [motion](guidelines/animations.md) and [accessibility](guidelines/accessibility.md) rules.
+- [ ] Open the [Figma prototype](https://www.figma.com/proto/fs78fm8kNAoyHuYmTJqiZM/AgriPulseAI-%E2%80%93-CA3-Interactive-Prototype?node-id=3-2&starting-point-node-id=3%3A2).
+- [ ] Identify the screen's entry point, primary task, exit paths and related screens.
+- [ ] Check for an existing component before introducing a new one.
+- [ ] Separate verified Figma properties from proposed implementation choices.
 
-Keep the information architecture consistent across these areas. A user should be able to understand where they are, what action is available and what will happen after selecting it.
+If you cannot inspect the editable Figma file, say what is unknown. Do not turn assumptions into design tokens.
 
-## Design principles
+## 03 · Product areas and task intent
 
-- **Task-first:** Put the most useful next action near the information that explains it.
-- **Plain language:** Prefer familiar farming terms and short explanations. Explain technical terms when they are necessary.
-- **Trust:** Show source, date, location and relevant context for time-sensitive market or advisory information.
-- **Readable:** Use clear hierarchy, sufficient contrast and comfortable touch targets.
-- **Consistent:** Reuse shared navigation, cards, buttons, forms, status indicators and spacing rules.
-- **Honest states:** Distinguish unavailable, estimated, outdated and confirmed information.
-- **Responsive:** Design for narrow mobile screens first, then adapt to larger screens.
+| Area | Core task | Important context |
+|---|---|---|
+| Today's Pulse | Find the most relevant update | Date, location, priority |
+| Crop Care | Understand a crop issue | Crop, growth stage, symptoms, source |
+| Mandi & Market | Compare market prices | Commodity, market, grade, unit, update date |
+| Soil Health | Interpret a soil report | Sample/field, report date, measured value, unit |
+| Local Experts | Find appropriate help | Verified expertise, location, contact method |
+| Ask AgriPulse AI | Ask and clarify | User context, uncertainty, source notes |
+| Government Schemes | Explore support options | Official source, eligibility, deadline |
+| Farmer profile | Maintain farm context | Consent, editable details, validation |
 
-## Implementation workflow
+## 04 · Design principles
 
-1. Inspect the current screen and trace its navigation.
-2. Write down the screen's primary user task.
-3. Reuse an existing documented component or propose a reusable one.
-4. Implement the visual layout and all required interaction states.
-5. Connect every visible control to a real action or destination. Do not leave decorative controls that look functional.
-6. Test keyboard access, mobile layout, contrast and long/localised text.
-7. Check links between screens and verify back navigation.
-8. Update documentation when the shared system changes.
+1. **Task-first hierarchy** — lead with the farmer's immediate question, not a decorative banner.
+2. **Plain language** — use familiar terms; explain unavoidable technical language.
+3. **Evidence before confidence** — show where time-sensitive information came from and when it was updated.
+4. **Useful visual hierarchy** — use imagery to support recognition, not as repeated decoration.
+5. **One clear primary action** — secondary actions should not compete with it.
+6. **Honest system states** — distinguish confirmed, estimated, stale, unavailable and AI-generated information.
+7. **Mobile-first resilience** — long names, regional languages and narrow screens must not break the layout.
 
-## Screen review checklist
+## 05 · Interaction contract
 
-- Is the main task obvious without reading a long paragraph?
-- Is the most important information visually prominent?
-- Are prices, dates, units, grades and locations labelled clearly?
-- Are recommendations distinguishable from verified facts?
-- Does every button, tab, card and navigation item work?
-- Are loading, empty, error and offline states handled?
-- Does the layout work on a small phone?
-- Can a user understand the screen without relying on colour alone?
+Every control that looks interactive must do something meaningful.
 
-## Avoid
+| Control | Expected behaviour |
+|---|---|
+| Navigation item | Opens the correct destination and shows active location |
+| Search | Accepts input, handles no-results and supports clear/reset |
+| Filter | Changes the visible result set and can be reset |
+| Data card | Opens a relevant detail view only if the whole card is one action |
+| Primary button | Performs the labelled action and reports success or failure |
+| AI follow-up | Preserves relevant context and allows correction |
+| Contact action | Opens a verified contact route; never a placeholder |
+| Back action | Returns to the expected previous context |
 
-- Inventing agricultural prices, soil results, scheme eligibility or expert credentials.
-- Presenting AI-generated guidance as guaranteed or professionally verified advice.
-- Using unverified design tokens as if they came from Figma.
-- Repeating large blocks of text where a concise summary and clear action would work better.
-- Adding animations that delay or obscure essential information.
-- Shipping placeholder links or buttons that do nothing.
+Avoid dead buttons, fake loading, misleading success messages and controls that only change their own appearance.
+
+## 06 · Build workflow
+
+```mermaid
+flowchart TD
+    A[Review source screen] --> B[Write the user task]
+    B --> C{Existing component?}
+    C -- Yes --> D[Reuse and extend variants]
+    C -- No --> E[Specify new component]
+    D --> F[Implement content and states]
+    E --> F
+    F --> G[Wire real interactions]
+    G --> H[Test responsive and accessible behaviour]
+    H --> I[Update docs and evidence]
+```
+
+### Component definition template
+
+Before creating a reusable component, record:
+
+- **Name and purpose**
+- **User task it supports**
+- **Anatomy and content order**
+- **Variants and sizes**
+- **States:** default, hover, focus, pressed, loading, disabled, error, success
+- **Responsive behaviour**
+- **Accessibility requirements**
+- **Figma frame/component reference**
+- **Screens using the component**
+
+## 07 · Screen acceptance checklist
+
+<details>
+<summary><strong>Content and trust</strong></summary>
+
+- [ ] The screen answers one primary user question.
+- [ ] Prices show currency, unit, market and update date.
+- [ ] Soil values show parameter, unit, sample/report date and interpretation.
+- [ ] Crop guidance states its context and source where available.
+- [ ] AI content is labelled and uncertainty is not hidden.
+- [ ] Missing or stale data is not silently replaced with invented values.
+
+</details>
+
+<details>
+<summary><strong>Visual and responsive quality</strong></summary>
+
+- [ ] One clear visual focal point.
+- [ ] Images are relevant, varied and have a defined purpose.
+- [ ] Text hierarchy is consistent with the type system.
+- [ ] Cards align to a consistent spacing rhythm.
+- [ ] Narrow layouts do not require horizontal scrolling for core tasks.
+- [ ] Long translations and large numeric values do not overlap.
+
+</details>
+
+<details>
+<summary><strong>Functional and accessible behaviour</strong></summary>
+
+- [ ] Every visible action works.
+- [ ] Empty, loading, error, offline and success states are handled.
+- [ ] Keyboard focus is visible and ordered logically.
+- [ ] Controls have meaningful accessible names.
+- [ ] Status is not communicated by colour alone.
+- [ ] Reduced-motion preferences are respected.
+
+</details>
+
+## 08 · Output expectations
+
+When asked to design or implement a screen, return:
+1. the user task and key UX decision;
+2. the components reused or introduced;
+3. the interactions and states implemented;
+4. responsive and accessibility considerations;
+5. anything still unverified or intentionally out of scope.
+
+Do not claim a feature is complete unless it has been implemented and tested. Update the relevant documentation whenever a shared rule changes.
