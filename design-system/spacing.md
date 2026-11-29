@@ -1,36 +1,73 @@
-# Spacing and layout
+# Spacing & layout system
+### A consistent rhythm without forcing every screen into the same shape.
 
-## Current status
+Spacing should show which pieces of information belong together. Related labels and values sit close; separate tasks need enough breathing room. The exact scale must come from the editable Figma source or an explicitly approved implementation decision.
 
-Exact spacing, radius, grid and breakpoint values must be confirmed from the editable Figma source.
+## Verification status
 
-## Define these tokens
+Exact spacing, corner radii, grid values, shadows and responsive breakpoints are **awaiting verification**. Do not treat the token names below as extracted Figma values.
 
-- Spacing scale
-- Page horizontal padding
-- Section vertical spacing
-- Card internal padding
-- Component gaps
-- Border radius scale
-- Border widths
-- Elevation / shadow levels
-- Mobile, tablet and desktop breakpoints
+## Layout vocabulary
 
-## Usage rules
-
-- Use a consistent spacing scale; avoid arbitrary one-off values.
-- Group related information more tightly than unrelated sections.
-- Keep touch controls comfortably separated.
-- Align cards and form fields to a shared layout grid.
-- Use consistent corner radii for components with the same role.
-- Let content grow vertically rather than clipping longer translations.
-
-## Token record template
-
-| Token | Verified value | Use |
+| Token group | What to define | Where it matters |
 |---|---|---|
-| `space.1` | To verify | Small inline gap |
-| `space.2` | To verify | Compact component gap |
-| `space.4` | To verify | Standard section rhythm |
-| `radius.card` | To verify | Card corners |
-| `layout.mobile-gutter` | To verify | Mobile page padding |
+| Spacing scale | Small, medium, large and section gaps | Reusable component rhythm |
+| Page gutters | Horizontal page padding | Mobile and desktop layouts |
+| Section rhythm | Vertical gap between content groups | Screen hierarchy |
+| Card padding | Internal card spacing | Readability and alignment |
+| Control gap | Space between buttons, fields and tabs | Touch accuracy |
+| Radius | Input, card, modal and pill corners | Shape consistency |
+| Border | Width and semantic use | Separation and focus |
+| Elevation | Shadow or layer hierarchy | Overlays and raised surfaces |
+| Breakpoints | Layout transition points | Responsive behaviour |
+| Content width | Maximum readable line / page width | Tablet and desktop |
+
+## Practical rules
+
+- Keep a related label and value visually grouped.
+- Use one spacing scale rather than arbitrary per-screen values.
+- Give touch controls enough room and avoid crowded action clusters.
+- Align repeated cards and form controls to shared edges.
+- Let translated text increase component height.
+- Avoid fixed heights for content that can grow.
+- Use elevation sparingly; borders and spacing often provide enough structure.
+
+## Responsive layout model
+
+```mermaid
+flowchart TD
+    A[Content and task] --> B{Available width}
+    B -->|Narrow| C[Single-column priority]
+    B -->|Medium| D[Grouped two-column where useful]
+    B -->|Wide| E[Constrained content with supporting panels]
+    C --> F[Preserve reading order and primary action]
+    D --> F
+    E --> F
+```
+
+## Token register
+
+| Token | Value | Source / decision | Verified |
+|---|---|---|---|
+| `space.xs` | — | — | [ ] |
+| `space.sm` | — | — | [ ] |
+| `space.md` | — | — | [ ] |
+| `space.lg` | — | — | [ ] |
+| `space.xl` | — | — | [ ] |
+| `radius.control` | — | — | [ ] |
+| `radius.card` | — | — | [ ] |
+| `layout.mobile-gutter` | — | — | [ ] |
+| `layout.content-max` | — | — | [ ] |
+| `layout.breakpoint-tablet` | — | — | [ ] |
+
+<details>
+<summary><strong>Layout QA checklist</strong></summary>
+
+- [ ] Related content is grouped more tightly than unrelated content.
+- [ ] Cards align consistently within the same section.
+- [ ] No fixed-height container clips longer content.
+- [ ] Controls remain easy to tap and visually separate.
+- [ ] Layout adapts without horizontal scrolling for core tasks.
+- [ ] Token values have a source or are labelled as implementation decisions.
+
+</details>
